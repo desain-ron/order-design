@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Design — Custom Apparel</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f4f4f4;
+      color: #111111;
+      display: flex;
+      justify-content: center;
+      padding: 32px 16px;
+      min-height: 100vh;
+    }
+
+    .container {
+      background-color: #ffffff;
+      width: 100%;
+      max-width: 480px;
+      padding: 32px 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      border: 1px solid #e5e5e5;
+    }
+
+    h1 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #666666;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label.group-title {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      color: #222222;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .options-grid.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .option-card {
+      position: relative;
+    }
+
+    .option-card input {
+      position: absolute;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .option-card span {
+      display: block;
+      text-align: center;
+      padding: 10px 12px;
+      border: 1px solid #d4d4d4;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background-color: #fafafa;
+    }
+
+    .option-card input:checked + span {
+      background-color: #111111;
+      color: #ffffff;
+      border-color: #111111;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #d4d4d4;
+      border-radius: 8px;
+      font-size: 13px;
+      background-color: #fafafa;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      border-color: #111111;
+      background-color: #ffffff;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    .btn-wa {
+      width: 100%;
+      padding: 14px;
+      background-color: #111111;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn-wa:hover {
+      opacity: 0.88;
+    }
+
+    .note {
+      font-size: 11px;
+      color: #888888;
+      text-align: center;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Order Design Apparel</h1>
+    <p class="subtitle">Pilih spesifikasi desain yang kamu butuhkan. Setelah selesai, klik tombol di bawah untuk lanjut konsultasi &amp; pembayaran via WhatsApp.</p>
+
+    <form id="orderForm">
+      <!-- Nama / Brand -->
+      <div class="form-group">
+        <label class="group-title" for="nama">Nama / Nama Brand</label>
+        <input type="text" id="nama" placeholder="Contoh: Budi / Nama Brand Kamu" required>
+      </div>
+
+      <!-- Tipe Garment -->
+      <div class="form-group">
+        <label class="group-title">1. Pilih Tipe Produk</label>
+        <div class="options-grid">
+          <label class="option-card">
+            <input type="radio" name="produk" value="Kaos (T-Shirt)" checked>
+            <span>Kaos (T-Shirt)</span>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="produk" value="Hoodie">
+            <span>Hoodie</span>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="produk" value="Zip Hoodie">
+            <span>Zip Hoodie</span>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="produk" value="Longsleeve">
+            <span>Longsleeve</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Lengan (otomatis tersembunyi kalau bukan Kaos) -->
+      <div class="form-group" id="lenganGroup">
+        <label class="group-title">2. Panjang Lengan</label>
+        <div class="options-grid">
+          <label class="option-card">
+            <input type="radio" name="lengan" value="Lengan Pendek" checked>
+            <span>Lengan Pendek</span>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="lengan" value="Lengan Panjang">
+            <span>Lengan Panjang</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Fit / Siluet -->
+      <div class="form-group">
+        <label class="group-title">3. Siluet / Cuttingan</label>
+        <div class="options-grid cols-3">
+          <label class="option-card">
+            <input type="radio" name="cutting" value="Boxy Fit" checked>
+            <span>Boxy Fit</span>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="cutting" value="Oversized">
+            <span>Oversized</span>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="cutting" value="Regular Fit">
+            <span>Regular Fit</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Jenis Aplikasi -->
+      <div class="form-group">
+        <label class="group-title">4. Teknik / Aplikasi Desain</label>
+        <div class="options-grid">
+          <label class="option-card">
+            <input type="checkbox" name="aplikasi" value="Sablon (Plastisol / DTF)" checked>
+            <span>Sablon</span>
+          </label>
+          <label class="option-card">
+            <input type="checkbox" name="aplikasi" value="Puff Print">
+            <span>Puff Print</span>
+          </label>
+          <label class="option-card">
+            <input type="checkbox" name="aplikasi" value="Bordir">
+            <span>Bordir</span>
+          </label>
+          <label class="option-card">
+            <input type="checkbox" name="aplikasi" value="Woven Label / Patch">
+            <span>Label / Patch</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Penempatan -->
+      <div class="form-group">
+        <label class="group-title">5. Penempatan Desain</label>
+        <div class="options-grid">
+          <label class="option-card">
+            <input type="checkbox" name="posisi" value="Depan" checked>
+            <span>Depan</span>
+          </label>
+          <label class="option-card">
+            <input type="checkbox" name="posisi" value="Belakang">
+            <span>Belakang</span>
+          </label>
+          <label class="option-card">
+            <input type="checkbox" name="posisi" value="Lengan">
+            <span>Lengan</span>
+          </label>
+          <label class="option-card">
+            <input type="checkbox" name="posisi" value="Neck Label">
+            <span>Neck Label</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Catatan -->
+      <div class="form-group">
+        <label class="group-title" for="catatan">Catatan / Konsep Singkat (Opsional)</label>
+        <textarea id="catatan" placeholder="Misal: warna kain hitam, vibe minimalis, atau referensi dikirim lewat chat WA..."></textarea>
+      </div>
+
+      <button type="submit" class="btn-wa">Kirim Order ke WhatsApp</button>
+      <p class="note">Pembayaran &amp; pengiriman file referensi dilakukan langsung di chat WhatsApp.</p>
+    </form>
+  </div>
+
+  <script>
+    // Ganti nomor WA di bawah ini dengan nomor lo (format 628xxx, tanpa + atau spasi)
+    const nomorWA = "6282221296401";
+
+    const produkInputs = document.querySelectorAll('input[name="produk"]');
+    const lenganGroup = document.getElementById('lenganGroup');
+
+    // Sembunyikan pilihan lengan kalau user pilih Hoodie / Zip Hoodie / Longsleeve
+    produkInputs.forEach(input => {
+      input.addEventListener('change', () => {
+        if (input.value === "Kaos (T-Shirt)") {
+          lenganGroup.style.display = "block";
+        } else {
+          lenganGroup.style.display = "none";
+        }
+      });
+    });
+
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const nama = document.getElementById('nama').value.trim();
+      const produk = document.querySelector('input[name="produk"]:checked').value;
+      const lengan = (produk === "Kaos (T-Shirt)")
+        ? document.querySelector('input[name="lengan"]:checked').value
+        : "Lengan Panjang";
+      const cutting = document.querySelector('input[name="cutting"]:checked').value;
+
+      const aplikasiChecked = Array.from(document.querySelectorAll('input[name="aplikasi"]:checked'))
+        .map(el => el.value);
+      const aplikasiText = aplikasiChecked.length > 0 ? aplikasiChecked.join(", ") : "Belum ditentukan";
+
+      const posisiChecked = Array.from(document.querySelectorAll('input[name="posisi"]:checked'))
+        .map(el => el.value);
+      const posisiText = posisiChecked.length > 0 ? posisiChecked.join(", ") : "Belum ditentukan";
+
+      const catatan = document.getElementById('catatan').value.trim();
+
+      let pesan = `Halo! Saya mau order desain apparel:\n\n`;
+      pesan += `• Nama/Brand: ${nama}\n`;
+      pesan += `• Produk: ${produk}\n`;
+      pesan += `• Lengan: ${lengan}\n`;
+      pesan += `• Cuttingan: ${cutting}\n`;
+      pesan += `• Aplikasi: ${aplikasiText}\n`;
+      pesan += `• Penempatan: ${posisiText}\n`;
+      if (catatan) {
+        pesan += `• Catatan: ${catatan}\n`;
+      }
+      pesan += `\nBoleh info estimasi harga dan slot antreannya?`;
+
+      const urlWA = `https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`;
+      window.open(urlWA, '_blank');
+    });
+  </script>
+
+</body>
+</html>
