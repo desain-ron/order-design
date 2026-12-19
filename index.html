@@ -3,10 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Judul yang muncul di tab browser & preview link WhatsApp -->
-  <title>DESAIN.RON — Order Design</title>
-  <meta property="og:title" content="DESAIN.RON — Order Design">
-  <meta property="og:description" content="Form pemesanan desain: Logo, Graffiti, Tech Pack, Jersey, Celana & Apparel.">
+  <title>Order Design — Desain Ron</title>
   <style>
     * {
       box-sizing: border-box;
@@ -94,6 +91,7 @@
       cursor: pointer;
       transition: all 0.15s ease;
       background-color: #fafafa;
+      line-height: 1.3;
     }
 
     .option-card input:checked + span {
@@ -103,6 +101,8 @@
     }
 
     input[type="text"],
+    input[type="date"],
+    select,
     textarea {
       width: 100%;
       padding: 11px 12px;
@@ -112,9 +112,12 @@
       background-color: #fafafa;
       outline: none;
       transition: border-color 0.15s ease;
+      color: #111111;
     }
 
     input[type="text"]:focus,
+    input[type="date"]:focus,
+    select:focus,
     textarea:focus {
       border-color: #111111;
       background-color: #ffffff;
@@ -123,6 +126,12 @@
     textarea {
       resize: vertical;
       min-height: 76px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
 
     .btn-wa {
@@ -155,146 +164,217 @@
 <body>
 
   <div class="container">
-    <h1>Order Design</h1>
-    <p class="subtitle">Pilih jenis desain dan spesifikasinya. Setelah selesai, klik tombol di bawah untuk lanjut diskusi &amp; pembayaran via WhatsApp.</p>
+    <h1>Order Design Apparel</h1>
+    <p class="subtitle">Pilih spesifikasi desain yang kamu butuhkan. Setelah selesai, klik tombol di bawah untuk lanjut konsultasi &amp; pembayaran via WhatsApp.</p>
 
     <form id="orderForm">
       <!-- Nama / Brand -->
       <div class="form-group">
         <label class="group-title" for="nama">Nama / Nama Brand</label>
-        <input type="text" id="nama" placeholder="Contoh: CALLE / Nama Brand Kamu" required>
+        <input type="text" id="nama" placeholder="Contoh: Budi / Nama Brand Kamu" required>
       </div>
 
-      <!-- Jenis Desain / Produk -->
+      <!-- 1. Jenis Layanan -->
       <div class="form-group">
-        <label class="group-title">1. Pilih Jenis Desain</label>
+        <label class="group-title">1. Jenis Layanan</label>
+        <div class="options-grid">
+          <label class="option-card">
+            <input type="radio" name="layanan" value="Design + Mockup Realistic" checked>
+            <span>Design + Mockup</span>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="layanan" value="Graphic / Artwork Only">
+            <span>Artwork Only</span>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="layanan" value="Tech Pack Siap Produksi">
+            <span>Tech Pack</span>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="layanan" value="Branding & Trims (Label/Patch/Hangtag)">
+            <span>Label / Trims</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 2. Tipe Garment / Artikel -->
+      <div class="form-group">
+        <label class="group-title">2. Tipe Produk / Artikel</label>
         <div class="options-grid cols-3">
           <label class="option-card">
-            <input type="radio" name="produk" value="Kaos (T-Shirt)" data-type="atasan" checked>
-            <span>Kaos</span>
+            <input type="radio" name="produk" value="Kaos (T-Shirt)" checked>
+            <span>T-Shirt</span>
           </label>
           <label class="option-card">
-            <input type="radio" name="produk" value="Hoodie" data-type="atasan-panjang">
-            <span>Hoodie</span>
-          </label>
-          <label class="option-card">
-            <input type="radio" name="produk" value="Zip Hoodie" data-type="atasan-panjang">
-            <span>Zip Hoodie</span>
-          </label>
-          <label class="option-card">
-            <input type="radio" name="produk" value="Longsleeve" data-type="atasan-panjang">
+            <input type="radio" name="produk" value="Longsleeve">
             <span>Longsleeve</span>
           </label>
           <label class="option-card">
-            <input type="radio" name="produk" value="Jersey" data-type="atasan">
-            <span>Jersey</span>
+            <input type="radio" name="produk" value="Hoodie">
+            <span>Hoodie</span>
           </label>
           <label class="option-card">
-            <input type="radio" name="produk" value="Celana" data-type="bawahan">
-            <span>Celana</span>
+            <input type="radio" name="produk" value="Zip Hoodie">
+            <span>Zip Hoodie</span>
           </label>
           <label class="option-card">
-            <input type="radio" name="produk" value="Design Logo" data-type="non-apparel">
-            <span>Logo</span>
+            <input type="radio" name="produk" value="Crewneck">
+            <span>Crewneck</span>
           </label>
           <label class="option-card">
-            <input type="radio" name="produk" value="Tulisan / Graffiti" data-type="non-apparel">
-            <span>Graffiti</span>
+            <input type="radio" name="produk" value="Tracksuit">
+            <span>Tracksuit</span>
           </label>
           <label class="option-card">
-            <input type="radio" name="produk" value="Tech Pack" data-type="non-apparel">
-            <span>Tech Pack</span>
+            <input type="radio" name="produk" value="Sweatpants / Jorts">
+            <span>Pants / Jorts</span>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="produk" value="Cap / Headwear">
+            <span>Cap / Topi</span>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="produk" value="Lainnya (Custom)">
+            <span>Lainnya</span>
           </label>
         </div>
       </div>
 
-      <!-- Opsi Khusus Apparel -->
-      <div id="apparelFields">
-        <!-- Lengan -->
-        <div class="form-group" id="lenganGroup">
-          <label class="group-title">2. Panjang Lengan</label>
-          <div class="options-grid">
-            <label class="option-card">
-              <input type="radio" name="lengan" value="Lengan Pendek" checked>
-              <span>Lengan Pendek</span>
-            </label>
-            <label class="option-card">
-              <input type="radio" name="lengan" value="Lengan Panjang">
-              <span>Lengan Panjang</span>
-            </label>
-          </div>
-        </div>
-
-        <!-- Fit / Siluet -->
-        <div class="form-group" id="cuttingGroup">
-          <label class="group-title">3. Siluet / Cuttingan</label>
-          <div class="options-grid cols-3">
-            <label class="option-card">
-              <input type="radio" name="cutting" value="Boxy Fit" checked>
-              <span>Boxy Fit</span>
-            </label>
-            <label class="option-card">
-              <input type="radio" name="cutting" value="Oversized">
-              <span>Oversized</span>
-            </label>
-            <label class="option-card">
-              <input type="radio" name="cutting" value="Regular Fit">
-              <span>Regular Fit</span>
-            </label>
-          </div>
-        </div>
-
-        <!-- Jenis Aplikasi -->
-        <div class="form-group">
-          <label class="group-title">Teknik / Aplikasi (Opsional)</label>
-          <div class="options-grid">
-            <label class="option-card">
-              <input type="checkbox" name="aplikasi" value="Sablon (Plastisol / DTF)" checked>
-              <span>Sablon</span>
-            </label>
-            <label class="option-card">
-              <input type="checkbox" name="aplikasi" value="Puff Print">
-              <span>Puff Print</span>
-            </label>
-            <label class="option-card">
-              <input type="checkbox" name="aplikasi" value="Bordir">
-              <span>Bordir</span>
-            </label>
-            <label class="option-card">
-              <input type="checkbox" name="aplikasi" value="Woven Label / Patch">
-              <span>Label / Patch</span>
-            </label>
-          </div>
-        </div>
-
-        <!-- Penempatan -->
-        <div class="form-group">
-          <label class="group-title">Penempatan Desain</label>
-          <div class="options-grid">
-            <label class="option-card">
-              <input type="checkbox" name="posisi" value="Depan" checked>
-              <span>Depan</span>
-            </label>
-            <label class="option-card">
-              <input type="checkbox" name="posisi" value="Belakang">
-              <span>Belakang</span>
-            </label>
-            <label class="option-card">
-              <input type="checkbox" name="posisi" value="Lengan">
-              <span>Lengan</span>
-            </label>
-            <label class="option-card">
-              <input type="checkbox" name="posisi" value="Neck Label">
-              <span>Neck Label</span>
-            </label>
-          </div>
+      <!-- Lengan (otomatis tersembunyi kalau bukan T-Shirt) -->
+      <div class="form-group" id="lenganGroup">
+        <label class="group-title">3. Panjang Lengan</label>
+        <div class="options-grid">
+          <label class="option-card">
+            <input type="radio" name="lengan" value="Lengan Pendek" checked>
+            <span>Lengan Pendek</span>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="lengan" value="Lengan Panjang">
+            <span>Lengan Panjang</span>
+          </label>
         </div>
       </div>
 
-      <!-- Catatan -->
+      <!-- Fit / Siluet (otomatis tersembunyi kalau Cap / Lainnya) -->
+      <div class="form-group" id="cuttingGroup">
+        <label class="group-title">4. Siluet / Cuttingan</label>
+        <div class="options-grid cols-3">
+          <label class="option-card">
+            <input type="radio" name="cutting" value="Boxy Fit" checked>
+            <span>Boxy Fit</span>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="cutting" value="Oversized">
+            <span>Oversized</span>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="cutting" value="Regular Fit">
+            <span>Regular Fit</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Jenis Aplikasi / Finishing -->
       <div class="form-group">
-        <label class="group-title" for="catatan">Konsep / Catatan Singkat (Opsional)</label>
-        <textarea id="catatan" placeholder="Misal: warna kain hitam, vibe minimalis, atau referensi dikirim lewat chat WA..."></textarea>
+        <label class="group-title">5. Teknik / Finishing (Bisa &gt;1)</label>
+        <div class="options-grid cols-3">
+          <label class="option-card">
+            <input type="checkbox" name="aplikasi" value="Sablon (Plastisol/DTF)" checked>
+            <span>Sablon</span>
+          </label>
+          <label class="option-card">
+            <input type="checkbox" name="aplikasi" value="Puff Print">
+            <span>Puff Print</span>
+          </label>
+          <label class="option-card">
+            <input type="checkbox" name="aplikasi" value="Bordir">
+            <span>Bordir</span>
+          </label>
+          <label class="option-card">
+            <input type="checkbox" name="aplikasi" value="Rubber Patch / Metal Emblem">
+            <span>Patch / Metal</span>
+          </label>
+          <label class="option-card">
+            <input type="checkbox" name="aplikasi" value="Woven Label / Size Tab">
+            <span>Woven Label</span>
+          </label>
+          <label class="option-card">
+            <input type="checkbox" name="aplikasi" value="Minta Saran">
+            <span>Minta Saran</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Penempatan -->
+      <div class="form-group">
+        <label class="group-title">6. Area / Penempatan Desain</label>
+        <div class="options-grid cols-3">
+          <label class="option-card">
+            <input type="checkbox" name="posisi" value="Dada Kiri / Kecil">
+            <span>Dada Kiri</span>
+          </label>
+          <label class="option-card">
+            <input type="checkbox" name="posisi" value="Depan Besar" checked>
+            <span>Depan Besar</span>
+          </label>
+          <label class="option-card">
+            <input type="checkbox" name="posisi" value="Belakang Besar (s.d. 39x42cm)">
+            <span>Belakang</span>
+          </label>
+          <label class="option-card">
+            <input type="checkbox" name="posisi" value="Lengan">
+            <span>Lengan</span>
+          </label>
+          <label class="option-card">
+            <input type="checkbox" name="posisi" value="Neck Label">
+            <span>Neck Label</span>
+          </label>
+          <label class="option-card">
+            <input type="checkbox" name="posisi" value="Custom Placement">
+            <span>Custom</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Output File -->
+      <div class="form-group">
+        <label class="group-title">7. Output File yang Dibutuhkan</label>
+        <div class="options-grid">
+          <label class="option-card">
+            <input type="checkbox" name="output" value="PNG Transparan Siap Cetak" checked>
+            <span>PNG Transparan</span>
+          </label>
+          <label class="option-card">
+            <input type="checkbox" name="output" value="Mockup HD (JPG/PNG)" checked>
+            <span>Mockup HD</span>
+          </label>
+          <label class="option-card">
+            <input type="checkbox" name="output" value="File Mentah (PSD/AI/CDR)">
+            <span>File Mentah (PSD/AI)</span>
+          </label>
+          <label class="option-card">
+            <input type="checkbox" name="output" value="PDF Tech Pack">
+            <span>PDF Tech Pack</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Warna Kain & Deadline -->
+      <div class="form-group row-2">
+        <div>
+          <label class="group-title" for="warna">Warna Baju</label>
+          <input type="text" id="warna" placeholder="Cth: Matte Black">
+        </div>
+        <div>
+          <label class="group-title" for="deadline">Deadline (Opsional)</label>
+          <input type="date" id="deadline">
+        </div>
+      </div>
+
+      <!-- Catatan / Brief -->
+      <div class="form-group">
+        <label class="group-title" for="catatan">Brief / Konsep &amp; Link Referensi</label>
+        <textarea id="catatan" placeholder="Ceritakan konsep singkat, teks yang wajib muncul, gaya visual (minimalist/streetwear/vintage), atau tempel link referensi Pinterest/Drive..."></textarea>
       </div>
 
       <button type="submit" class="btn-wa">Kirim Order ke WhatsApp</button>
@@ -303,78 +383,69 @@
   </div>
 
   <script>
-    // Ganti nomor WA di bawah ini dengan nomor kamu (format 628xxx, tanpa + atau spasi)
+    // Ganti nomor WA di bawah ini dengan nomor lo (format 628xxx, tanpa + atau spasi)
     const nomorWA = "6285713821901";
 
     const produkInputs = document.querySelectorAll('input[name="produk"]');
-    const apparelFields = document.getElementById('apparelFields');
     const lenganGroup = document.getElementById('lenganGroup');
     const cuttingGroup = document.getElementById('cuttingGroup');
 
-    function updateFormVisibility() {
-      const selected = document.querySelector('input[name="produk"]:checked');
-      const type = selected.getAttribute('data-type');
-
-      if (type === "non-apparel") {
-        apparelFields.style.display = "none";
-      } else {
-        apparelFields.style.display = "block";
-        lenganGroup.style.display = (type === "atasan") ? "block" : "none";
-        cuttingGroup.style.display = (type === "bawahan") ? "none" : "block";
-      }
-    }
-
+    // Tampilkan/sembunyikan opsi sesuai tipe produk
     produkInputs.forEach(input => {
-      input.addEventListener('change', updateFormVisibility);
+      input.addEventListener('change', () => {
+        // Lengan hanya muncul untuk T-Shirt
+        lenganGroup.style.display = (input.value === "Kaos (T-Shirt)") ? "block" : "none";
+
+        // Cuttingan disembunyikan untuk Cap / Lainnya
+        if (input.value === "Cap / Headwear" || input.value === "Lainnya (Custom)") {
+          cuttingGroup.style.display = "none";
+        } else {
+          cuttingGroup.style.display = "block";
+        }
+      });
     });
-    updateFormVisibility();
 
     document.getElementById('orderForm').addEventListener('submit', function(e) {
       e.preventDefault();
 
       const nama = document.getElementById('nama').value.trim();
-      const selectedProduk = document.querySelector('input[name="produk"]:checked');
-      const produk = selectedProduk.value;
-      const type = selectedProduk.getAttribute('data-type');
+      const layanan = document.querySelector('input[name="layanan"]:checked').value;
+      const produk = document.querySelector('input[name="produk"]:checked').value;
+
+      const lengan = (produk === "Kaos (T-Shirt)")
+        ? document.querySelector('input[name="lengan"]:checked').value
+        : (["Cap / Headwear", "Sweatpants / Jorts", "Lainnya (Custom)"].includes(produk) ? "-" : "Lengan Panjang");
+
+      const cutting = (["Cap / Headwear", "Lainnya (Custom)"].includes(produk))
+        ? "-"
+        : document.querySelector('input[name="cutting"]:checked').value;
+
+      const getChecked = (name) => {
+        const vals = Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(el => el.value);
+        return vals.length > 0 ? vals.join(", ") : "Belum ditentukan";
+      };
+
+      const aplikasiText = getChecked('aplikasi');
+      const posisiText = getChecked('posisi');
+      const outputText = getChecked('output');
+
+      const warna = document.getElementById('warna').value.trim();
+      const deadline = document.getElementById('deadline').value;
       const catatan = document.getElementById('catatan').value.trim();
 
-      // Ubah kalimat pembuka di sini kalau mau
-      let pesan = `Halo desain.ron! Saya mau order desain:\n\n`;
+      let pesan = `Halo! Saya mau order desain apparel:\n\n`;
       pesan += `• Nama/Brand: ${nama}\n`;
-      pesan += `• Jenis Desain: ${produk}\n`;
-
-      if (type !== "non-apparel") {
-        if (type === "atasan") {
-          const lengan = document.querySelector('input[name="lengan"]:checked').value;
-          pesan += `• Lengan: ${lengan}\n`;
-        } else if (type === "atasan-panjang") {
-          pesan += `• Lengan: Lengan Panjang\n`;
-        }
-
-        if (type !== "bawahan") {
-          const cutting = document.querySelector('input[name="cutting"]:checked').value;
-          pesan += `• Cuttingan: ${cutting}\n`;
-        }
-
-        const aplikasiChecked = Array.from(document.querySelectorAll('input[name="aplikasi"]:checked'))
-          .map(el => el.value);
-        if (aplikasiChecked.length > 0) {
-          pesan += `• Aplikasi: ${aplikasiChecked.join(", ")}\n`;
-        }
-
-        const posisiChecked = Array.from(document.querySelectorAll('input[name="posisi"]:checked'))
-          .map(el => el.value);
-        if (posisiChecked.length > 0) {
-          pesan += `• Penempatan: ${posisiChecked.join(", ")}\n`;
-        }
-      }
-
-      if (catatan) {
-        pesan += `• Catatan: ${catatan}\n`;
-      }
-
-      // Ubah kalimat penutup di sini kalau mau
-      pesan += `\nBisa info harga dan jadwal pengerjaannya?`;
+      pesan += `• Layanan: ${layanan}\n`;
+      pesan += `• Produk: ${produk}\n`;
+      if (lengan !== "-") pesan += `• Lengan: ${lengan}\n`;
+      if (cutting !== "-") pesan += `• Cuttingan: ${cutting}\n`;
+      if (warna) pesan += `• Warna Baju: ${warna}\n`;
+      pesan += `• Finishing: ${aplikasiText}\n`;
+      pesan += `• Penempatan: ${posisiText}\n`;
+      pesan += `• Output File: ${outputText}\n`;
+      if (deadline) pesan += `• Deadline: ${deadline}\n`;
+      if (catatan) pesan += `• Brief/Ref: ${catatan}\n`;
+      pesan += `\nBoleh info estimasi harga dan slot antreannya?`;
 
       const urlWA = `https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`;
       window.open(urlWA, '_blank');
